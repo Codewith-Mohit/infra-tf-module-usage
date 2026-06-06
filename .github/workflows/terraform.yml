@@ -14,18 +14,14 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Setup SSH
+      - name: Configure SSH agent
+        uses: webfactory/ssh-agent@v0.8.3
+        with:
+          ssh-private-key: ${{ secrets.MODULES_SSH_KEY }}
+
+      - name: Add GitHub to known hosts
         run: |
           mkdir -p ~/.ssh
-          echo "${{ secrets.MODULES_SSH_KEY }}" > ~/.ssh/id_ed25519
-          chmod 600 ~/.ssh/id_ed25519
-          cat > ~/.ssh/config <<'EOF'
-          Host github.com
-            HostName github.com
-            IdentityFile ~/.ssh/id_ed25519
-            StrictHostKeyChecking no
-            UserKnownHostsFile=/dev/null
-          EOF
           ssh-keyscan github.com >> ~/.ssh/known_hosts
 
       - name: Checkout
