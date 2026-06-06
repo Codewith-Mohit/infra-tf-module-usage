@@ -15,7 +15,7 @@ jobs:
 
     steps:
       - name: Configure SSH agent
-        uses: webfactory/ssh-agent@v0.8.3
+        uses: webfactory/ssh-agent@v0.9.1
         with:
           ssh-private-key: ${{ secrets.MODULES_SSH_KEY }}
 
