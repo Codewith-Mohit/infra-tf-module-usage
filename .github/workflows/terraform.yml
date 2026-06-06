@@ -17,7 +17,7 @@ jobs:
       - name: Configure SSH agent
         uses: webfactory/ssh-agent@v0.9.1
         with:
-          ssh-private-key: ${{ secrets.MODULES_SSH_KEY }}
+          ssh-private-key: ${{ secrets.MODULE_REPO_SSH_KEY }}
 
       - name: Add GitHub to known hosts
         run: |
